@@ -1,0 +1,120 @@
+<div class="container mt-4">
+
+  <!-- ===== SECCIÓN: Directivas Estructurales ===== -->
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">📋 Directivas Estructurales</h4>
+    </div>
+    <div class="card-body">
+
+      <!-- *ngIf con else -->
+      <h5>*ngIf — Héroe eliminado</h5>
+      <div *ngIf="heroeEliminado; else nadaFueEliminado" class="alert alert-danger">
+        ❌ Héroe eliminado: <strong>{{ heroeEliminado }}</strong>
+      </div>
+      <ng-template #nadaFueEliminado>
+        <div class="alert alert-info">✅ No se ha eliminado ningún héroe</div>
+      </ng-template>
+
+      <!-- *ngIf para mostrar/ocultar lista -->
+      <h5 class="mt-3">*ngIf — Mostrar / Ocultar Lista</h5>
+      <button (click)="mostrarLista = !mostrarLista" class="btn btn-outline-secondary mb-2">
+        {{ mostrarLista ? '🙈 Ocultar Lista' : '👁️ Mostrar Lista' }}
+      </button>
+
+      <!-- *ngFor -->
+      <div *ngIf="mostrarLista">
+        <h5>*ngFor — Lista de Héroes</h5>
+        <input
+          type="text"
+          [(ngModel)]="nombreBuscado"
+          class="form-control mb-2"
+          placeholder="🔍 Filtrar héroe..."
+        />
+        <ul class="list-group mb-3">
+          <li
+            *ngFor="let heroe of heroesFiltrados; let i = index"
+            class="list-group-item d-flex justify-content-between align-items-center"
+            [ngClass]="{'list-group-item-warning': i % 2 === 0, 'list-group-item-light': i % 2 !== 0}"
+          >
+            <span>
+              <strong>{{ i + 1 }}.</strong> {{ heroe }}
+            </span>
+            <span class="badge bg-primary rounded-pill">Héroe</span>
+          </li>
+        </ul>
+        <p *ngIf="heroesFiltrados.length === 0" class="text-muted">
+          No se encontraron héroes con ese nombre.
+        </p>
+      </div>
+
+      <button (click)="removerHeroe()" class="btn btn-outline-danger me-2">
+        🗑️ Eliminar último héroe
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== SECCIÓN: Directivas de Atributo ===== -->
+  <div class="card mb-4">
+    <div class="card-header bg-success text-white">
+      <h4 class="mb-0">🎨 Directivas de Atributo</h4>
+    </div>
+    <div class="card-body">
+
+      <h5>[ngClass] — Estilos dinámicos por clase</h5>
+      <ul class="list-group mb-3">
+        <li
+          *ngFor="let heroe of heroeNombres; let i = index"
+          class="list-group-item"
+          [ngClass]="{
+            'bg-warning text-dark': heroe === 'Thor',
+            'bg-danger text-white': heroe === 'Hulk',
+            'bg-info text-dark': heroe === 'Spiderman'
+          }"
+        >
+          {{ heroe }}
+          <em *ngIf="heroe === 'Thor'" class="ms-2">(⚡ Especial)</em>
+          <em *ngIf="heroe === 'Hulk'" class="ms-2">(💚 Especial)</em>
+        </li>
+      </ul>
+
+      <h5>[ngStyle] — Estilos en línea dinámicos</h5>
+      <ul class="list-group">
+        <li
+          *ngFor="let heroe of heroeNombres; let i = index"
+          class="list-group-item"
+          [ngStyle]="{
+            'font-size': (14 + i * 2) + 'px',
+            'font-weight': i === 0 ? 'bold' : 'normal',
+            'color': i === 2 ? 'green' : 'black'
+          }"
+        >
+          {{ heroe }} — tamaño {{ 14 + i * 2 }}px
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== SECCIÓN: Ciclo de Vida ===== -->
+  <div class="card mb-4">
+    <div class="card-header bg-secondary text-white">
+      <h4 class="mb-0">🔄 Ciclo de Vida del Componente</h4>
+    </div>
+    <div class="card-body">
+      <div class="mb-2">
+        <label class="form-label">Nombre para el componente hijo:</label>
+        <input
+          type="text"
+          class="form-control mb-2"
+          [(ngModel)]="nombreParaCiclo"
+          placeholder="Escribe un nombre..."
+        />
+        <button (click)="mostrarCicloVida = !mostrarCicloVida" class="btn btn-outline-secondary">
+          {{ mostrarCicloVida ? '💀 Destruir Componente (ngOnDestroy)' : '✅ Crear Componente (ngOnInit)' }}
+        </button>
+      </div>
+      <app-lifecycle *ngIf="mostrarCicloVida" [nombre]="nombreParaCiclo"></app-lifecycle>
+    </div>
+  </div>
+
+</div>

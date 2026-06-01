@@ -1,0 +1,27 @@
+<div class="container-fluid py-3">
+  <h1 class="text-center text-primary mb-1">{{ title }}</h1>
+  <p class="text-center text-muted mb-4">Componentes, Directivas y Ciclo de Vida en Angular</p>
+
+  <!-- Componente Counter -->
+  <div class="card mb-4">
+    <div class="card-header bg-dark text-white">
+      <h4 class="mb-0">⚙️ Componente: CounterComponent (Inline Template)</h4>
+    </div>
+    <div class="card-body">
+      <counter-component></counter-component>
+    </div>
+  </div>
+
+  <!-- Componente Héroe -->
+  <div class="card mb-4">
+    <div class="card-header bg-info text-white">
+      <h4 class="mb-0">🦸 Componente: HeroeComponent (Template externo)</h4>
+    </div>
+    <div class="card-body">
+      <app-heroe></app-heroe>
+    </div>
+  </div>
+
+  <!-- Componente List (incluye directivas y ciclo de vida) -->
+  <app-list></app-list>
+</div>

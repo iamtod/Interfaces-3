@@ -1,0 +1,160 @@
+<div class="container mt-3">
+
+  <!-- ══════════════════════════════════════════════
+       SECCIÓN 1 — *ngIf
+  ══════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-header bg-primary">
+      <h5 class="mb-0">📌 Directiva Estructural — <code>*ngIf</code></h5>
+    </div>
+    <div class="section-body">
+
+      <!-- *ngIf con else usando ng-template -->
+      <label class="fw-bold mb-1">Estado del último héroe eliminado:</label>
+      <div *ngIf="heroeEliminado; else nadaEliminado" class="alert alert-danger py-2">
+        ❌ Héroe eliminado: <strong>{{ heroeEliminado }}</strong>
+      </div>
+      <ng-template #nadaEliminado>
+        <div class="alert alert-success py-2">✅ Ningún héroe fue eliminado aún.</div>
+      </ng-template>
+
+      <!-- *ngIf simple para mostrar/ocultar -->
+      <div class="d-flex align-items-center gap-2 mt-2">
+        <button (click)="mostrarLista = !mostrarLista" class="btn btn-outline-primary btn-sm">
+          {{ mostrarLista ? '🙈 Ocultar lista' : '👁️ Mostrar lista' }}
+        </button>
+        <span class="text-muted small">
+          — <code>*ngIf="{{ 'mostrarLista' }}"</code> controla la visibilidad
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SECCIÓN 2 — *ngFor
+  ══════════════════════════════════════════════ -->
+  <div class="section-card" *ngIf="mostrarLista">
+    <div class="section-header bg-success">
+      <h5 class="mb-0">📋 Directiva Estructural — <code>*ngFor</code></h5>
+    </div>
+    <div class="section-body">
+
+      <div class="mb-2">
+        <input
+          type="text"
+          [(ngModel)]="filtro"
+          class="form-control form-control-sm"
+          placeholder="🔍 Filtrar héroe por nombre..."
+        />
+      </div>
+
+      <p *ngIf="heroesFiltrados.length === 0" class="text-muted fst-italic">
+        No se encontraron héroes con ese nombre.
+      </p>
+
+      <ul class="list-group mb-3">
+        <li
+          *ngFor="let heroe of heroesFiltrados; let i = index; let esUltimo = last"
+          class="list-group-item d-flex justify-content-between align-items-center"
+        >
+          <span>
+            <span class="badge bg-secondary me-2">{{ i + 1 }}</span>
+            {{ heroe }}
+            <span *ngIf="esUltimo" class="ms-2 text-muted small">(último)</span>
+          </span>
+          <span class="badge rounded-pill text-white" [ngStyle]="{'background-color': getColor(heroe)}">
+            Héroe
+          </span>
+        </li>
+      </ul>
+
+      <button (click)="removerHeroe()" class="btn btn-outline-danger btn-sm">
+        🗑️ Eliminar último héroe
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SECCIÓN 3 — [ngClass] y [ngStyle]
+  ══════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-header bg-warning text-dark">
+      <h5 class="mb-0">🎨 Directivas de Atributo — <code>[ngClass]</code> y <code>[ngStyle]</code></h5>
+    </div>
+    <div class="section-body">
+
+      <h6 class="fw-bold">[ngClass] — clase CSS dinámica según héroe:</h6>
+      <ul class="list-group mb-3">
+        <li
+          *ngFor="let heroe of heroeNombres"
+          class="list-group-item"
+          [ngClass]="{
+            'heroe-rojo':   heroe === 'Spiderman',
+            'heroe-amarillo': heroe === 'Ironman',
+            'heroe-verde':  heroe === 'Hulk',
+            'heroe-morado': heroe === 'She-Hulk',
+            'heroe-azul':   heroe === 'Thor'
+          }"
+        >
+          {{ heroe }}
+        </li>
+      </ul>
+
+      <h6 class="fw-bold">[ngStyle] — font-size y color en línea dinámicos:</h6>
+      <ul class="list-group">
+        <li
+          *ngFor="let heroe of heroeNombres; let i = index"
+          class="list-group-item"
+          [ngStyle]="{
+            'font-size':   (13 + i * 3) + 'px',
+            'font-weight': i === 0 ? 'bold' : 'normal',
+            'color':       getColor(heroe),
+            'border-left': '4px solid ' + getColor(heroe)
+          }"
+        >
+          {{ heroe }} — {{ 13 + i * 3 }}px
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SECCIÓN 4 — Ciclo de Vida
+  ══════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-header bg-secondary">
+      <h5 class="mb-0">🔄 Ciclo de Vida — <code>ngOnInit</code>, <code>ngOnChanges</code>, <code>ngOnDestroy</code></h5>
+    </div>
+    <div class="section-body">
+      <p class="text-muted small mb-2">
+        Crea y destruye el componente hijo para ver <strong>ngOnInit</strong> / <strong>ngOnDestroy</strong>.
+        Cambia el nombre para disparar <strong>ngOnChanges</strong>.
+      </p>
+
+      <div class="mb-2">
+        <label class="form-label fw-bold">Nombre (@Input del hijo):</label>
+        <input
+          type="text"
+          class="form-control form-control-sm mb-2"
+          [(ngModel)]="nombreParaCiclo"
+          placeholder="Escribe un nombre..."
+          [disabled]="!mostrarCicloVida"
+        />
+        <button
+          (click)="mostrarCicloVida = !mostrarCicloVida"
+          [ngClass]="{'btn-success': !mostrarCicloVida, 'btn-danger': mostrarCicloVida}"
+          class="btn btn-sm"
+        >
+          {{ mostrarCicloVida ? '💀 Destruir componente (ngOnDestroy)' : '✅ Crear componente (ngOnInit)' }}
+        </button>
+      </div>
+
+      <!-- El *ngIf aquí dispara ngOnInit y ngOnDestroy -->
+      <app-lifecycle
+        *ngIf="mostrarCicloVida"
+        [nombre]="nombreParaCiclo"
+      ></app-lifecycle>
+    </div>
+  </div>
+
+</div>

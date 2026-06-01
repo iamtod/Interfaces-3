@@ -1,0 +1,22 @@
+<div class="container py-4">
+  <h1 class="text-center text-primary mb-1">{{ title }}</h1>
+  <p class="text-center text-muted mb-4">
+    Módulos: <code>AppModule</code> → <code>CounterModule</code> + <code>HeroesModule</code>
+  </p>
+
+  <!-- CounterModule: componente con ciclo de vida básico -->
+  <counter-component></counter-component>
+
+  <!-- HeroesModule: HeroeComponent -->
+  <div class="section-card mb-3">
+    <div class="section-header bg-info">
+      <h5 class="mb-0">🦸 HeroeComponent — Plantilla externa (HTML/CSS) + Getters</h5>
+    </div>
+    <div class="p-3 bg-white">
+      <app-heroe></app-heroe>
+    </div>
+  </div>
+
+  <!-- HeroesModule: ListComponent (directivas + ciclo de vida) -->
+  <app-list></app-list>
+</div>
